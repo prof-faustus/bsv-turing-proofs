@@ -1,0 +1,25 @@
+{
+  "origin": "DS7 native/script015_v01.py; original untouched",
+  "source_sha": "f2f5d0484d2c072dbc14ba8aa900ba5af80f85af461a78ba3cf2b9ab15896d1f",
+  "derived_sha": "a7506deecf7338ffb8e1c90b054f5718d5cb6fbdaa05e50c3c32b33f24ebecf7",
+  "full_inverse": true,
+  "source_guards": [
+    [
+      "def eval_script(script, trace=None):",
+      "def eval_script(script, trace=None, initial_stack=None, checksig=None):"
+    ],
+    [
+      "stack, altstack, vfExec = [], [], []",
+      "stack, altstack, vfExec = list(initial_stack or []), [], []"
+    ],
+    [
+      "            elif opcode in (OP_CHECKSIG, OP_CHECKSIGVERIFY, OP_CHECKMULTISIG,\n                            OP_CHECKMULTISIGVERIFY):\n                raise NotModelled(NAME[opcode])",
+      "            elif opcode in (OP_CHECKSIG, OP_CHECKSIGVERIFY):\n                if len(stack)<2 or checksig is None:\n                    return False,stack,altstack\n                pub=stack.pop();sig=stack.pop()\n                verdict=bool(checksig(sig,pub))\n                if opcode==OP_CHECKSIGVERIFY:\n                    if not verdict:return False,stack,altstack\n                else:stack.append(VCH_TRUE if verdict else VCH_FALSE)\n            elif opcode in (OP_CHECKMULTISIG,OP_CHECKMULTISIGVERIFY):\n                raise NotModelled(NAME[opcode])"
+    ],
+    [
+      "if nBegin < 0 or nEnd < nBegin:",
+      "if nBegin < 0 or nEnd < nBegin or nBegin >= len(v) or nEnd > len(v):"
+    ]
+  ],
+  "scope": "independent local transaction-signature check and separate evaluation preflight; NOT stock BSV or BTC consensus"
+}

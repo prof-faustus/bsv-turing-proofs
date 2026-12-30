@@ -113,3 +113,7 @@ in the results are those of the regtest run and identify transactions on that lo
 ## Licence
 
 MIT. See `LICENSE`.
+
+## Additional signed-state oracle source companion (December 2026)
+
+The [worked signed-state oracle source companion](reproduction/p235-signed-state-oracle/) contains the author-owned synthetic local-regtest experiment source and verification scripts accompanying Supplementary Data Sheet 9 of the revised paper. This is additive; the cited v1.1.0 release, its commit and its recorded results are unchanged.
